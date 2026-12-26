@@ -2,9 +2,10 @@
 
 Kumpulan **Agent Skills (`SKILL.md`)** dan daftar **repositori open-source GitHub** untuk membangun pipeline produksi film pendek anime AI secara end-to-end:
 
-1. **Animasi Anime Smooth** — AI video generation, RIFE frame interpolation, dan anime upscaling.
-2. **Pengisi Suara Jepang (Japanese Voiceover)** — Anime TTS, voice cloning, kontrol emosi, dan audio mastering.
-3. **Subtitle Sinematik** — Transkripsi audio Jepang, terjemahan otomatis, styling `.ass`, dan burn-in untuk format landscape (16:9) maupun vertikal Reels/Shorts (9:16).
+1. **Alur & Prompt Video Anime (Gaya Studio MAPPA)** — Pengembangan premis menjadi alur adegan (*scene-by-scene*) dan prompt video anime bergaya *Jujutsu Kaisen × Dorohedoro*.
+2. **Animasi Anime Smooth** — AI video generation, RIFE frame interpolation, dan anime upscaling.
+3. **Pengisi Suara Jepang (Japanese Voiceover)** — Anime TTS, voice cloning, kontrol emosi, dan audio mastering.
+4. **Subtitle Sinematik** — Transkripsi audio Jepang, terjemahan otomatis, styling `.ass`, dan burn-in untuk format landscape (16:9) maupun vertikal Reels/Shorts (9:16).
 
 ---
 
@@ -12,11 +13,12 @@ Kumpulan **Agent Skills (`SKILL.md`)** dan daftar **repositori open-source GitHu
 
 ```mermaid
 flowchart LR
-    A["Keyframe / Prompt"] --> B["ComfyUI + Wan2.2 / Wan2.1"]
-    B --> C["RIFE Interpolation + Real-ESRGAN"]
-    C --> D["GPT-SoVITS / VOICEVOX / Style-Bert-VITS2"]
-    D --> E["WhisperX / VideoCaptioner / VideoLingo"]
-    E --> F["Final Anime Video (Smooth + JP Voice + Subtitles)"]
+    A["Premis Ide"] --> B["Alur & Prompt (MAPPA Style)"]
+    B --> C["ComfyUI + Wan2.2 / Wan2.1"]
+    C --> D["RIFE Interpolation + Real-ESRGAN"]
+    D --> E["GPT-SoVITS / VOICEVOX / Style-Bert-VITS2"]
+    E --> F["WhisperX / VideoCaptioner / VideoLingo"]
+    F --> G["Final Anime Video (Smooth + JP Voice + Subtitles)"]
 ```
 
 ---
@@ -25,6 +27,7 @@ flowchart LR
 
 | Skill | Lokasi | Fungsi |
 | :--- | :--- | :--- |
+| **`anime-mappa-prompt-generator`** | [`skills/anime-mappa-prompt-generator/SKILL.md`](./skills/anime-mappa-prompt-generator/SKILL.md) | Mengembangkan ide singkat menjadi alur cerita (*scene-by-scene*) dan prompt video anime bergaya Studio MAPPA (*Jujutsu Kaisen × Dorohedoro*). |
 | **`anime-smooth-pipeline`** | [`skills/anime-smooth-pipeline/SKILL.md`](./skills/anime-smooth-pipeline/SKILL.md) | Menghaluskan gerakan animasi anime (RIFE frame interpolation), upscaling line-art (Real-ESRGAN / Anime4K / video2x), dan encoding FFmpeg. |
 | **`japanese-anime-voiceover`** | [`skills/japanese-anime-voiceover/SKILL.md`](./skills/japanese-anime-voiceover/SKILL.md) | Membuat dubbing/voiceover karakter anime berbahasa Jepang (GPT-SoVITS, VOICEVOX, Style-Bert-VITS2, Fish Speech, CosyVoice) + mastering `-14 LUFS`. |
 | **`anime-subtitle-workflow`** | [`skills/anime-subtitle-workflow/SKILL.md`](./skills/anime-subtitle-workflow/SKILL.md) | Transkripsi audio Jepang (faster-whisper / whisperX), terjemahan ID/EN, template `.ass` sinematik (termasuk bilingual), dan hardsub/softsub FFmpeg. |
